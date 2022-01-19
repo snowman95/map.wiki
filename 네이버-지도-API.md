@@ -20,3 +20,94 @@
   - Client ID(X-NCP-APIGW-API-KEY-ID) :
   - Client Secret(X-NCP-APIGW-API-KEY) :
 
+### 리액트에서 사용하기
+```javascript
+npm install react-naver-maps
+```
+
+> React 화면에 띄우기
+1. index.js
+<App>을 <RenderAfterNavermapsLoaded >로 감싸주고 발급받은 Client Key넣어주기
+
+
+```javascript
+import React from "react";
+import ReactDOM from "react-dom";
+import App from "./App";
+import * as serviceWorker from "./serviceWorker";
+import { RenderAfterNavermapsLoaded } from "react-naver-maps";
+
+ReactDOM.render(
+  <React.StrictMode>
+    <RenderAfterNavermapsLoaded ncpClientId={"인증키"}>
+      <App />
+    </RenderAfterNavermapsLoaded>
+  </React.StrictMode>,
+  document.getElementById("root")
+);
+```
+
+
+2. App.js
+```javascript
+import React from "react";
+import Home from "./view/Home";
+
+function App() {
+  return (
+    <div>
+      <Home />
+    </div>
+  );
+}
+
+export default App;
+```
+
+3. Home.js
+```javascript
+import React from "react";
+import "./home.scss";
+import NaverApiMap from "./NaverAPIMap";
+
+function Home() {
+  return (
+    <div className={"outline"}>
+      <div className={"container"}>
+        <div className="nav"> nav bar </div>
+        <h1>Map</h1>
+        <NaverApiMap></NaverApiMap>
+        <div className={"map"}></div>
+      </div>
+    </div>
+  );
+}
+
+export default Home;
+```
+
+4. NaverApiMap.js
+네이버 지도 컴포넌트에 기본 설정값 추가
+- 참조: https://github.com/navermaps/maps.js.ncp
+
+```javascript
+import React from "react";
+import { RenderAfterNavermapsLoaded, NaverMap } from "react-naver-maps";
+import "./naverApiMap.scss";
+
+export const NaverAPIMap = (props) => {
+  return (
+    <RenderAfterNavermapsLoaded clientId={"인증키"}>
+      <NaverMap
+        id={"map"}
+        mapDivId={"react-naver-map"} // default name
+        style=
+        defaultCenter=
+        defaultZoom={10}
+      />
+    </RenderAfterNavermapsLoaded>
+  );
+};
+
+export default NaverAPIMap;
+```
