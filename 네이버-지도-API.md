@@ -1,6 +1,7 @@
 ### 네이버 지도 API 사용 하여 지도 띄우기
   - [Naver Map API v3](https://navermaps.github.io/maps.js.ncp/docs/index.html)
   - [NBP 콘솔](https://console.ncloud.com/dashboard)
+  - [API document](https://zeakd.github.io/react-naver-maps/)
 
 ### 등록방법
 - nbp 회원 가입
@@ -95,14 +96,17 @@ import React from "react";
 import { RenderAfterNavermapsLoaded, NaverMap } from "react-naver-maps";
 import "./naverApiMap.scss";
 
-export const NaverAPIMap = (props) => {
+export const NaverAPIMap = ({zoom, address}) => {
   return (
-    <RenderAfterNavermapsLoaded clientId={"인증키"}>
+    <RenderAfterNavermapsLoaded clientId={"인증키"}
+      error={<p>Maps Load Error</p>}
+      loading={<p>Maps Loading...</p>}
+    >
       <NaverMap
         id={"map"}
         mapDivId={"react-naver-map"} // default name
-        style=
-        defaultCenter=
+        style={{ width: '100%', height: '100vh' }} 
+        defaultCenter={{ lat: 37.554722, lng: 126.970833 }}
         defaultZoom={10}
       />
     </RenderAfterNavermapsLoaded>
