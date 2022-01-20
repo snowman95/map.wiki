@@ -96,9 +96,9 @@ import React from "react";
 import { RenderAfterNavermapsLoaded, NaverMap } from "react-naver-maps";
 import "./naverApiMap.scss";
 
-export const NaverAPIMap = ({zoom, address}) => {
+export const NaverAPIMap = ({zoom,address,mapTypeId}) => {
   return (
-    <RenderAfterNavermapsLoaded clientId={"인증키"}
+    <RenderAfterNavermapsLoaded ncpClientId={"인증키"}
       error={<p>Maps Load Error</p>}
       loading={<p>Maps Loading...</p>}
     >
@@ -107,7 +107,8 @@ export const NaverAPIMap = ({zoom, address}) => {
         mapDivId={"react-naver-map"} // default name
         style={{ width: '100%', height: '100vh' }} 
         defaultCenter={{ lat: 37.554722, lng: 126.970833 }}
-        defaultZoom={10}
+        defaultZoom={zoom}
+        mapTypeId={mapTypeId}
       />
     </RenderAfterNavermapsLoaded>
   );
