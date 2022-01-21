@@ -27,9 +27,10 @@ const DonutChart = (data) => (
    lengthAngle={360}
    rounded
    animate
-   label={({dataEntry})=> dataEntry.value}/> // 이걸 넣으면 data.value를 가져오는 것 같음
+   label={({dataEntry})=> dataEntry.value} // 이걸 넣으면 data.value를 가져오는 것 같음
    labelStyle={{ fontSize: "26px", fill: "#33333" }}
    labelPosition={0}
+   />
 );
 export default DonutChart;
 ```
